@@ -13,20 +13,28 @@
 template <typename T>
 std::set<T> setIntersection(std::set<T>& s1, std::set<T>& s2)
 {
-
-
-
-
-
+  // set up set to return later
+  std::set<T> intersection;
+  // loop through one and try to find in the other 
+  for(T item : s1){
+    if (s2.find(item) != s2.end() ){
+      intersection.insert(item);
+    }
+  }
+  return intersection;
 }
 template <typename T>
 std::set<T> setUnion(std::set<T>& s1, std::set<T>& s2)
 {
-
-
-
-
-
+  //looks for items with either keywords
+  std::set<T> result;
+  for(T item : s1){
+    result.insert(item);
+  }
+   for(T item : s2){
+    result.insert(item);
+  }
+  return result;
 }
 
 /***********************************************/

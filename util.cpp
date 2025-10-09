@@ -13,18 +13,30 @@ std::string convToLower(std::string src)
 
 /** Complete the code to convert a string containing a rawWord
     to a set of words based on the criteria given in the assignment **/
-std::set<std::string> parseStringToWords(string rawWords)
+std::set<std::string> parseStringToWords(std::string rawWords)
 {
+  //replace non alpha chars with spaces
+  for(unsigned int i = 0; i < rawWords.length(); i++){
+    if (!std::isalnum(rawWords[i]) ){
+      rawWords[i] = ' ';
+    }
+  }
+  
+  //take in word and set up the stream
+  std::stringstream ss(rawWords);
+  std::string word;
+  std::set<std::string> keywords;
 
-
-
-
-
-
-
-
-
-
+  
+  // loop for whole string
+  while(ss >> word){
+    // save word if greater than or equal to 2 characters
+    if (word.length() >= 2){
+      keywords.insert(word);
+    }
+  
+  }
+  return keywords;
 }
 
 /**************************************************
